@@ -8,18 +8,23 @@ Each batch is saved at once. Run the same command again to continue a stopped ru
 
 import argparse
 import json
-from pathlib import Path
 
 import torch
 import transformers
 from huggingface_hub import model_info
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from extract_answer import extract_answer, is_correct
 from load_data import SEED, load_questions
-
-PROJECT = Path(__file__).parent
-MAX_NEW_TOKENS = 400
+from saved_runs import (
+    MAX_NEW_TOKENS,
+    NEXT_QUESTION,
+    fill_prompts,
+    load_prompt,
+    read_finished_ids,
+    remaining_questions,
+    result_files,
+    save_batch,
+)
 
 
 def read_arguments():
@@ -30,12 +35,6 @@ def read_arguments():
     parser.add_argument("--limit", type=int, default=300)
     parser.add_argument("--batch-size", type=int, default=16)
     return parser.parse_args()
-
-
-def load_prompt(name):
-    prompt_file = PROJECT / "prompts" / f"{name}.txt"
-    prompt = prompt_file.read_text()
-    return prompt.rstrip()
 
 
 def load_model(model_name, commit):
@@ -56,7 +55,7 @@ def generate(tokenizer, model, prompts):
         # Qwen instruct models set a penalty above 1.0 by default. It also
         # changes greedy decoding, and the paper does not mention one.
         repetition_penalty=1.0,
-        stop_strings=["\nQ:"],
+        stop_strings=[NEXT_QUESTION],
         tokenizer=tokenizer,
     )
     return decode_answers(tokenizer, inputs, output_ids)
@@ -67,18 +66,6 @@ def decode_answers(tokenizer, inputs, output_ids):
     prompt_length = inputs["input_ids"].shape[1]
     answer_ids = output_ids[:, prompt_length:]
     return tokenizer.batch_decode(answer_ids, skip_special_tokens=True)
-
-
-def read_finished_ids(results_file):
-    finished = set()
-    if not results_file.exists():
-        return finished
-
-    contents = results_file.read_text()
-    for line in contents.splitlines():
-        result = json.loads(line)
-        finished.add(result["id"])
-    return finished
 
 
 def save_settings(settings_file, arguments, prompt_name, commit, model):
@@ -101,41 +88,6 @@ def save_settings(settings_file, arguments, prompt_name, commit, model):
     settings_file.write_text(settings_text)
 
 
-def remaining_questions(questions, finished):
-    waiting = []
-    for question in questions:
-        if question["id"] not in finished:
-            waiting.append(question)
-    return waiting
-
-
-def fill_prompts(prompt, batch):
-    prompts = []
-    for question in batch:
-        filled_prompt = prompt.replace("{question}", question["question"])
-        prompts.append(filled_prompt)
-    return prompts
-
-
-def score_answer(question, output):
-    predicted = extract_answer(output)
-    correct = is_correct(predicted, question["gold"])
-    return {
-        **question,
-        "output": output,
-        "predicted": predicted,
-        "correct": correct,
-    }
-
-
-def save_batch(results_file, batch, outputs):
-    with results_file.open("a") as file:
-        for question, output in zip(batch, outputs):
-            result = score_answer(question, output)
-            line = json.dumps(result)
-            file.write(line + "\n")
-
-
 def run_batches(waiting, batch_size, prompt, tokenizer, model, results_file):
     total = len(waiting)
     for start in range(0, total, batch_size):
@@ -148,19 +100,13 @@ def run_batches(waiting, batch_size, prompt, tokenizer, model, results_file):
 
 
 def run_prompt(arguments, prompt_name, questions, commit, tokenizer, model):
-    model_short_name = arguments.model.split("/")[-1]
-    run_name = f"{arguments.dataset}__{prompt_name}__{model_short_name}"
-    results_folder = PROJECT / "results"
-    results_folder.mkdir(exist_ok=True)
-    results_file = results_folder / f"{run_name}.jsonl"
-    settings_file = results_folder / f"{run_name}.settings.json"
-
+    results_file, settings_file = result_files(arguments.dataset, prompt_name, arguments.model)
     prompt = load_prompt(prompt_name)
     finished = read_finished_ids(results_file)
     waiting = remaining_questions(questions, finished)
     finished_count = len(finished)
     waiting_count = len(waiting)
-    print(f"{run_name}: {finished_count} finished, {waiting_count} to do", flush=True)
+    print(f"{results_file.stem}: {finished_count} finished, {waiting_count} to do", flush=True)
     save_settings(settings_file, arguments, prompt_name, commit, model)
     run_batches(waiting, arguments.batch_size, prompt, tokenizer, model, results_file)
 

@@ -1,0 +1,12 @@
+{
+  "dataset": "svamp",
+  "prompt": "math_standard",
+  "model": "meta-llama/llama-3.1-8b-instruct",
+  "service": "OpenRouter, plain text completions",
+  "provider": "deepinfra/fp8",
+  "date": "2026-12-31",
+  "limit": 300,
+  "seed": 42,
+  "max_new_tokens": 400,
+  "decoding": "greedy"
+}

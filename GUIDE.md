@@ -3,7 +3,7 @@
 This project asks a language model the same maths questions with two prompts.
 A prompt is the text the model sees before it writes an answer.
 The standard examples give just the answer. The chain-of-thought (CoT)
-examples show the steps first. The code scores the final number in each case.
+examples show the steps first. The code scores the first number it finds after “answer is”.
 
 ## Follow one question
 
@@ -16,7 +16,7 @@ This GSM8K example comes from the `Qwen/Qwen2.5-0.5B-Instruct` run in `results/`
    A glass of milk is 8 ounces of milk.  John drinks 2 glasses of milk.  If milk has 3 calories per ounce how many calories did he consume?
    ```
 
-2. `run_experiment.py` puts this text in place of `{question}` in each prompt.
+2. `run_experiment.py` calls `fill_prompts` from `saved_runs.py`. It puts this text in place of `{question}` in each prompt.
    Here are the saved `output` strings, including the space at the start.
 
    **Standard** (`prompts/math_standard.txt`)
@@ -34,7 +34,7 @@ This GSM8K example comes from the `Qwen/Qwen2.5-0.5B-Instruct` run in `results/`
 3. `extract_answer.py` reads the number after “The answer is” and checks it against `48.0`.
    The standard row has `predicted: 24.0` and `correct: false`.
    The CoT row has `predicted: 48.0` and `correct: true`.
-4. `run_experiment.py` writes one row per question in each prompt's results file.
+4. `save_batch` in `saved_runs.py` writes one row per question in each prompt's results file.
    `score.py` counts this question as correct only in the CoT file.
 
 ## What each file does
@@ -53,6 +53,21 @@ The file ends with `Q: {question}` and an empty `A:` line.
 Here the example answers show the maths before giving the answer.
 The last two lines follow the same pattern as the standard prompt.
 
+### saved_runs.py
+Both runners use these functions. They share a limit of 400 new tokens
+and stop at `"\nQ:"`.
+
+- `load_prompt` reads a prompt and removes trailing space and newlines.
+  `fill_prompts` replaces `{question}` once for each question in a batch.
+- `result_files` gives the paths for the answers and settings. The names use
+  the dataset, prompt and short model name. They leave out the provider.
+  Keep separate results folders if you compare providers.
+- `read_finished_ids` finds the IDs already saved for that prompt.
+  `remaining_questions` keeps the questions still to do.
+- `score_answer` reads the prediction and checks it against the gold answer.
+  `save_batch` calls it and appends one line per question to the `.jsonl` file.
+  Each line holds `id`, `question`, `gold`, `output`, `predicted` and `correct`.
+
 ### run_experiment.py
 - `main` reads the options and loads the questions once. It looks up the
   model version. `load_model` loads both the model and its tokenizer from that version.
@@ -60,16 +75,36 @@ The last two lines follow the same pattern as the standard prompt.
   The model runs on the GPU using 16-bit floating-point numbers.
 - `run_prompt` reads one prompt, skips saved IDs and calls `save_settings`.
   The `.settings.json` file records the run options, model version, GPU and library versions.
-- `run_batches` works on a group of questions at a time. `fill_prompts` makes
-  one input per question. `generate` asks the model for up to 400 new tokens each.
+- `run_batches` works on a group of questions at a time. It passes the filled
+  prompts to `generate`, which asks for up to 400 new tokens per question.
 - The model returns the input and the new tokens together. `decode_answers`
   removes the input columns and turns the new token IDs back into text.
-- `save_batch` calls `score_answer` and appends each result to a `.jsonl` file.
-  Each line is a JSON object with `id`, `question`, `gold`, `output`, `predicted` and `correct`.
+
+### run_openrouter.py
+- `main` loads the questions once. It uses both maths prompts by default.
+  `run_prompt` checks saved IDs first. If all are present, it returns
+  without using a key, spending money or changing the settings.
+- For new answers, `save_settings` records the model, provider, date and run
+  options. Unlike the Colab runner, it has no exact model revision.
+- `ask` reads `OPENROUTER_API_KEY` from the environment. It sends one plain
+  text prompt to `/completions` with temperature zero and no fallback provider.
+  It retries busy or failing servers (429 or 5xx) up to five attempts in total.
+  It returns the answer and its cost in dollars.
+- `ask_batch` sends requests in parallel and returns the answers in input order
+  with their total cost. `run_prompt` saves each batch and prints the running cost.
+
+### Why fix the provider?
+Colab gives the model plain text. Some providers add chat markers even for
+plain text requests. On 31 December 2026 we tried one short prompt with
+`gemma-3-4b`. Parasail counted 34 input tokens for plain text and 42 for chat.
+DeepInfra counted 42 both ways, indicating it wrapped the plain text too.
+We chose Parasail for this model. We keep one provider per model for both
+prompts so a silent switch cannot change the format or precision.
 
 ### extract_answer.py
 `cut_at_next_question` drops any new question. `extract_answer` looks for
-“answer is” followed by a number. It ignores case and allows a dollar sign.
+“answer is” followed by a number. It ignores case and allows a dollar sign or a boxed number.
+It reads “The answer is 18 - 4 = 14” as 18.
 `to_number` removes commas and converts the text to a float.
 `is_correct` accepts a difference smaller than `1e-6`. A missing match gives
 `None` in Python and `null` in JSON. It counts as wrong.
@@ -106,7 +141,7 @@ missing answers and comparisons. They do not load a model.
   A higher penalty can change which token wins even with greedy decoding.
 - **Stop at `"\nQ:"`.** A new line starting with `Q:` can mean the model has
   begun another question. The answer reader also cuts the text there.
-- **First “The answer is”.** A model may give an answer, explain it and
+- **First “answer is” followed by a number.** A model may give an answer, explain it and
   change its mind. Taking the first match keeps the standard answer from
   getting credit for a later correction.
 - **Nested samples.** Seed `42` gives the same shuffle for the same input list.
@@ -116,7 +151,8 @@ missing answers and comparisons. They do not load a model.
 
 ## How to run it
 
-Set up the `colab` command, then run these commands from the project folder.
+For OpenRouter, see the [command and cost](README.md#openrouter-from-the-command-line).
+For Colab, set up the `colab` command and run this from the project folder.
 
 ```sh
 ./run_on_colab.sh gsm8k Qwen/Qwen2.5-0.5B-Instruct 20
@@ -141,7 +177,7 @@ Run `uvx pytest -q tests` for the CPU tests.
 
 **Dataset.** Write a loader in `load_data.py` that returns the same three fields.
 Give each question a stable ID. Add the loader to `LOADERS` and its name to
-the `--dataset` choices in `read_arguments`. Use that name when you run it.
+the `--dataset` choices in `read_arguments` in both runners. Use that name when you run it.
 
 **Prompt.** Copy a prompt to a new name in `prompts/`. Keep `{question}`
 and show answers in the form “The answer is” followed by a number.

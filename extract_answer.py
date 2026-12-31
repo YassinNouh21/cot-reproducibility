@@ -3,7 +3,9 @@
 import re
 
 NUMBER = r"-?\d[\d,]*(?:\.\d+)?"
-FINAL_ANSWER = re.compile(r"answer is[:\s]*\$?(" + NUMBER + ")", re.IGNORECASE)
+# Some models write the number as a formula, for example: answer is $\boxed{17}$
+FORMULA_START = r"[\s:$\\\[(]*(?:boxed\{)?"
+FINAL_ANSWER = re.compile("answer is" + FORMULA_START + "(" + NUMBER + ")", re.IGNORECASE)
 
 
 def to_number(text):

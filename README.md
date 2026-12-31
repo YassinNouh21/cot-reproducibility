@@ -3,26 +3,63 @@
 This is Group 2’s course project for Deep Learning for Natural Language Processing
 (192.039) at TU Wien, winter 2026/27. We aim to reproduce and extend Wei et al. (2022).
 
-We compare two few-shot prompts on open models we can run ourselves.
+We compare two few-shot prompts on open models.
 Does showing the steps in each example lead to more correct answers than
 showing only the final answer?
 
-## Status
+## Status and results
 
-Only the arithmetic track has code so far. We tested it on 20 GSM8K questions.
-SVAMP has a loader, but we have yet to run it. See [GUIDE.md](GUIDE.md) for how the code works.
+Yassin finished the arithmetic runs on six models through OpenRouter.
+Each model saw the same 300 questions per dataset with each prompt.
+The table shows the percentage correct. CoT scored higher in all twelve comparisons.
+
+| Model | GSM8K standard | GSM8K CoT | SVAMP standard | SVAMP CoT |
+| --- | ---: | ---: | ---: | ---: |
+| Llama 3.2 3B | 9.0% | 63.7% | 61.3% | 78.3% |
+| Llama 3.1 8B | 14.3% | 65.0% | 65.3% | 78.7% |
+| Llama 3.3 70B | 39.0% | 95.7% | 81.7% | 92.3% |
+| Gemma 3 4B | 13.7% | 74.7% | 55.0% | 87.0% |
+| Gemma 3 27B | 31.3% | 93.7% | 75.7% | 91.7% |
+| Qwen 2.5 72B | 47.3% | 92.3% | 85.7% | 93.7% |
+
+Run `python3 score.py` from the project folder to count the [saved answers](results/).
+It also shows how often the scorer found no answer.
+
+### Colab test on 20 GSM8K questions
+
+**This run only tested the code. It does not show which prompt works better.**
+On a Colab T4, `Qwen/Qwen2.5-0.5B-Instruct` got 1/20 (5.0%) with standard
+and 11/20 (55.0%) with CoT. One CoT answer had no final number, because the model ran out of tokens.
+See the [test settings](results/gsm8k__math_cot__Qwen2.5-0.5B-Instruct.settings.json).
 
 ## Quick start
 
-### Colab notebook
+### Colab notebooks
 
-[Open the notebook in Google Colab](https://colab.research.google.com/github/YassinNouh21/cot-reproducibility/blob/main/cot_experiment.ipynb).
-It explains the experiment from zero, one step at a time, with diagrams and saved outputs.
-To run it yourself, choose a T4 GPU runtime and run all cells. It uses the same code as the scripts.
+1. [Open notebook 1 in Google Colab](https://colab.research.google.com/github/YassinNouh21/cot-reproducibility/blob/main/cot_experiment.ipynb).
+   Choose a T4 GPU and follow one question from the prompt to the score.
+2. [Open notebook 2 in Google Colab](https://colab.research.google.com/github/YassinNouh21/cot-reproducibility/blob/main/cot_openrouter.ipynb).
+   Compare the six models. No GPU or key is needed for the saved results.
+   If a key is available, the milk example makes two paid requests.
 
-### Command line
+### OpenRouter from the command line
 
-From the repository root, install the Colab CLI and start a run.
+Install the two packages below. For new answers, set `OPENROUTER_API_KEY`
+in your environment. **Live requests cost money.** The full set cost about
+$0.61 on 31 December 2026.
+
+```sh
+python3 -m pip install datasets requests
+python3 run_openrouter.py --dataset gsm8k --model google/gemma-3-4b-it --provider parasail/bf16 --limit 300
+```
+
+Use `--dataset svamp` for the other dataset. The script checks both prompts.
+With the saved files in place it skips all 300 questions per prompt for free.
+For a fresh run, keep the original files and use a separate copy of the project
+with an empty `results/` folder. See [GUIDE.md](GUIDE.md) for how the code works.
+
+### Colab from the command line
+
 Sign in with Google when prompted on first use.
 
 ```sh
@@ -30,42 +67,19 @@ uv tool install google-colab-cli
 ./run_on_colab.sh gsm8k Qwen/Qwen2.5-0.5B-Instruct 20
 ```
 
-The script saves results in [results/](results/). It skips questions already
-saved for each prompt, so the command above may skip all 20 questions.
-Run `python3 score.py` to check the saved scores without starting Colab.
+## Limits
 
-## Settings for the saved test
-
-| Setting | Value |
-| --- | --- |
-| Dataset | GSM8K test set, 20 questions |
-| Prompts | `math_standard` and `math_cot`, 8 examples each |
-| Model | `Qwen/Qwen2.5-0.5B-Instruct` |
-| Model revision | `7ae557604adf67be50417f59c2c2f167def9a775` |
-| Shuffle seed | 42 |
-| Batch size | 16 |
-| Decoding | Greedy, up to 400 new tokens |
-| Repetition penalty | 1.0 |
-| Stop string | `\nQ:` |
-| GPU | Tesla T4 |
-| Precision | `torch.float16` |
-| PyTorch | `2.14.1+cu130` |
-| Transformers | `5.24.1` |
-
-## Results for 20 GSM8K questions
-
-**This run only tested the code. It does not show which prompt works better.**
-
-| Prompt | Correct | Accuracy | No answer found |
-| --- | ---: | ---: | ---: |
-| Standard | 1/20 | 5.0% | 0 |
-| Chain-of-thought | 11/20 | 55.0% | 1 |
+- We used 300 questions per dataset. Some questions are unclear.
+- Llama versions and model precision vary. We cannot isolate the effect of size.
+- Providers can update models. Greedy decoding can give different answers on a rerun.
+- The scorer takes the first number after “answer is” and can misread a calculation.
+- The models may have seen these datasets in training. The paper used different models.
 
 ## Planned work
 
 | Track | Group member | Tasks |
 | --- | --- | --- |
-| Arithmetic | Yassin Hashem | GSM8K, SVAMP |
+| Arithmetic | Yassin Hashem | GSM8K and SVAMP runs done on six models |
 | Commonsense | Ahmad Ibrahim | CommonsenseQA, StrategyQA |
 | Symbolic | Mehmet Eren Ege | Last-letter concatenation, coin flip |
 | Ablations and scaling | Marc Taupe | GSM8K subset |

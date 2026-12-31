@@ -1,0 +1,12 @@
+{
+  "dataset": "gsm8k",
+  "prompt": "math_cot",
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "service": "OpenRouter, plain text completions",
+  "provider": "parasail/fp8",
+  "date": "2026-12-31",
+  "limit": 300,
+  "seed": 42,
+  "max_new_tokens": 400,
+  "decoding": "greedy"
+}

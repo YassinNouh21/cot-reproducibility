@@ -1,0 +1,12 @@
+{
+  "dataset": "svamp",
+  "prompt": "math_standard",
+  "model": "google/gemma-3-4b-it",
+  "service": "OpenRouter, plain text completions",
+  "provider": "parasail/bf16",
+  "date": "2026-12-31",
+  "limit": 300,
+  "seed": 42,
+  "max_new_tokens": 400,
+  "decoding": "greedy"
+}

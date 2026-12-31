@@ -27,6 +27,11 @@ def test_takes_the_first_answer_when_the_model_explains_itself_later():
     assert extract_answer(" The answer is 40. He had $30 * 3 = $90. The answer is 90.") == 40
 
 
+def test_reads_a_number_written_as_a_formula():
+    assert extract_answer(r"The final answer is $\boxed{17}$") == 17
+    assert extract_answer("The answer is:\n\\[ \\boxed{8} \\]") == 8
+
+
 def test_missing_answer_is_wrong():
     assert extract_answer("So she has 12 apples") is None
     assert not is_correct(None, 12.0)
