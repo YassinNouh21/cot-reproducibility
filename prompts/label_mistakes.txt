@@ -1,0 +1,21 @@
+You label wrong answers that language models gave to maths word problems.
+Each item has a question, the gold answer from the dataset, the number our scorer read, and the full model answer.
+
+Solve the question yourself first. Then read every step of the model answer.
+Choose the ONE label that names the smallest change that would make the answer correct.
+Check the labels in this order and take the first one that fits.
+
+1. question_problem: the question is contradictory or unclear, or the gold answer is wrong or needs an unusual reading, and the model's answer is a reasonable reading of the text. Do not use this only because the question is hard.
+2. scorer_missed_it: the model reaches the gold answer (also in another unit or form), but our scorer read another number or none.
+3. incoherent: the answer repeats itself, never finishes, gives up, contradicts itself, or has steps that do not follow from earlier ones.
+4. calculator_error: every step and every equation is set up correctly. Only the result of a calculation is wrong.
+5. symbol_mapping: the words describe correct reasoning, but an equation uses a wrong number or operation. Changing only the equations makes it correct.
+6. one_step_missing: all steps are correct, but exactly one needed step is absent. Adding it makes the answer correct.
+7. semantic_understanding: the model misunderstood what the question says or asks. Fixing it needs more than a small change.
+
+Give one short reason for each item. Name the exact step or words that are wrong. Use plain English, at most 25 words.
+Do not write a program to choose labels. Read each item yourself.
+Return one entry for every item, with the same "key".
+
+Items:
+{items}

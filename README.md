@@ -25,6 +25,12 @@ The table shows the percentage correct. CoT scored higher in all twelve comparis
 Run `python3 score.py` from the project folder to count the [saved answers](results/).
 It also shows how often the scorer found no answer.
 
+### What goes wrong
+
+AI models labelled all 580 CoT answers the scorer marked wrong.
+They counted 462 real model mistakes, most often a misunderstanding of the question (199 of 462, or 43%).
+The [mistake analysis](MISTAKES.md) explains why the other 118 answers (20%) were not clearly the model's fault.
+
 ### Colab test on 20 GSM8K questions
 
 **This run only tested the code. It does not show which prompt works better.**
@@ -79,7 +85,7 @@ uv tool install google-colab-cli
 
 | Track | Group member | Tasks |
 | --- | --- | --- |
-| Arithmetic | Yassin Hashem | GSM8K and SVAMP runs done on six models |
+| Arithmetic | Yassin Hashem | GSM8K and SVAMP runs on six models and the first mistake labels are done |
 | Commonsense | Ahmad Ibrahim | CommonsenseQA, StrategyQA |
 | Symbolic | Mehmet Eren Ege | Last-letter concatenation, coin flip |
 | Ablations and scaling | Marc Taupe | GSM8K subset |

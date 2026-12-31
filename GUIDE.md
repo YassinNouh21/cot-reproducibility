@@ -114,6 +114,13 @@ It reads “The answer is 18 - 4 = 14” as 18.
 `main` prints one line per `.jsonl` file in `results/`.
 Accuracy is 100 times the correct count divided by the total row count.
 
+### count_mistakes.py
+`read_labels` reads `mistakes/labels.jsonl`.
+`print_counts` shows how often each label occurs for each model, first for
+each dataset and then for both together.
+`print_fixed_by_large_model` counts how many questions Llama 3.3 70B got
+right for each type of mistake Llama 3.2 3B made.
+
 ### run_on_colab.sh
 This script starts a Colab T4 session. It uploads the Python files, prompts
 and local results, then runs `colab_job.py`. At the end it downloads the
