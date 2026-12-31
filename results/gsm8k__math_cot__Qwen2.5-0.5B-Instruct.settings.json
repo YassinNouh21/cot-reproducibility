@@ -1,0 +1,15 @@
+{
+  "dataset": "gsm8k",
+  "prompt": "math_cot",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_commit": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "limit": 20,
+  "batch_size": 16,
+  "seed": 42,
+  "max_new_tokens": 400,
+  "decoding": "greedy",
+  "precision": "torch.float16",
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1"
+}
