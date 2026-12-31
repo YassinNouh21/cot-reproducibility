@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="536" viewBox="0 0 1200 536" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+  <title>Question 400 and the two saved answers</title>
+  <rect width="1200" height="536" fill="white"/>
+  <rect x="32" y="16" width="1136" height="145" rx="14" fill="#e8ecf6" stroke="none" stroke-width="3"/>
+  <text x="600" y="55" font-size="28" font-weight="700" fill="#0b1f4b">Question 400</text>
+  <text x="600" y="97" font-size="26" font-weight="400" fill="#0b1f4b">A glass of milk is 8 ounces of milk.  John drinks 2 glasses of milk.</text>
+  <text x="600" y="133" font-size="26" font-weight="400" fill="#0b1f4b">If milk has 3 calories per ounce how many calories did he consume?</text>
+  <path d="M600 161 V186 H304 V211 M294 201 L304 211 L314 201 M600 186 H896 V211 M886 201 L896 211 L906 201" fill="none" stroke="#8a97b8" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="32" y="222" width="544" height="292" rx="14" fill="white" stroke="#0b1f4b" stroke-width="3"/>
+  <text x="304" y="264" font-size="30" font-weight="700" fill="#0b1f4b">Standard prompt</text>
+  <text x="304" y="301" font-size="25" font-weight="400" fill="#0b1f4b">Examples give the answer alone.</text>
+  <path d="M62 322 h484" fill="none" stroke="#e8ecf6" stroke-width="4" stroke-linejoin="round"/>
+  <text x="304" y="391.0" font-size="25" font-weight="400" fill="#0b1f4b">The answer is 24.</text>
+  <text x="304" y="485" font-size="30" font-weight="700" fill="#0b1f4b">24   ·   Wrong</text>
+  <rect x="624" y="222" width="544" height="292" rx="14" fill="white" stroke="#e0115f" stroke-width="3"/>
+  <text x="896" y="264" font-size="30" font-weight="700" fill="#e0115f">Chain-of-thought prompt</text>
+  <text x="896" y="301" font-size="25" font-weight="400" fill="#0b1f4b">Examples show the steps first.</text>
+  <path d="M654 322 h484" fill="none" stroke="#e8ecf6" stroke-width="4" stroke-linejoin="round"/>
+  <text x="896" y="358.0" font-size="25" font-weight="400" fill="#0b1f4b">John drank 2 * 8 = 16 ounces of milk.</text>
+  <text x="896" y="391.0" font-size="25" font-weight="400" fill="#0b1f4b">So he consumed 16 * 3 = 48 calories.</text>
+  <text x="896" y="424.0" font-size="25" font-weight="400" fill="#0b1f4b">The answer is 48.</text>
+  <text x="896" y="485" font-size="30" font-weight="700" fill="#e0115f">48   ·   Right</text>
+</svg>

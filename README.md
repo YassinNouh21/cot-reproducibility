@@ -16,8 +16,9 @@ SVAMP has a loader, but we have yet to run it. See [GUIDE.md](GUIDE.md) for how 
 
 ### Colab notebook
 
-Open `cot_experiment.ipynb` from the repository root in Google Colab.
-Choose a GPU runtime and run all cells. The notebook runs the same code as the scripts.
+[Open the notebook in Google Colab](https://colab.research.google.com/github/YassinNouh21/cot-reproducibility/blob/main/cot_experiment.ipynb).
+It explains the experiment from zero, one step at a time, with diagrams and saved outputs.
+To run it yourself, choose a T4 GPU runtime and run all cells. It uses the same code as the scripts.
 
 ### Command line
 

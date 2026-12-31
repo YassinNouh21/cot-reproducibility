@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+  <title>Two inputs with left padding</title>
+  <rect width="1200" height="350" fill="white"/>
+  <text x="439" y="53" font-size="30" font-weight="700" fill="#0b1f4b">Input words and filler</text>
+  <text x="1028" y="53" font-size="30" font-weight="700" fill="#0b1f4b">New text</text>
+  <path d="M858 25 V274" stroke="#8a97b8" stroke-width="3" stroke-dasharray="9 7"/>
+  <rect x="32" y="83" width="253" height="80" rx="14" fill="white" stroke="#8a97b8" stroke-width="3"/>
+  <text x="158.5" y="133" font-size="28" font-weight="400" fill="#0b1f4b">Filler</text>
+  <rect x="302" y="83" width="253" height="80" rx="14" fill="white" stroke="#8a97b8" stroke-width="3"/>
+  <text x="428.5" y="133" font-size="28" font-weight="400" fill="#0b1f4b">Filler</text>
+  <rect x="572" y="83" width="253" height="80" rx="14" fill="#e8ecf6" stroke="none" stroke-width="3"/>
+  <text x="698.5" y="133" font-size="28" font-weight="700" fill="#0b1f4b">milk</text>
+  <rect x="891" y="83" width="275" height="80" rx="14" fill="#0b1f4b" stroke="none" stroke-width="3"/>
+  <text x="1028" y="133" font-size="28" font-weight="700" fill="white">Next token</text>
+  <rect x="32" y="184" width="253" height="80" rx="14" fill="#e8ecf6" stroke="none" stroke-width="3"/>
+  <text x="158.5" y="234" font-size="28" font-weight="700" fill="#0b1f4b">John</text>
+  <rect x="302" y="184" width="253" height="80" rx="14" fill="#e8ecf6" stroke="none" stroke-width="3"/>
+  <text x="428.5" y="234" font-size="28" font-weight="700" fill="#0b1f4b">drinks</text>
+  <rect x="572" y="184" width="253" height="80" rx="14" fill="#e8ecf6" stroke="none" stroke-width="3"/>
+  <text x="698.5" y="234" font-size="28" font-weight="700" fill="#0b1f4b">milk</text>
+  <rect x="891" y="184" width="275" height="80" rx="14" fill="#0b1f4b" stroke="none" stroke-width="3"/>
+  <text x="1028" y="234" font-size="28" font-weight="700" fill="white">Next token</text>
+  <text x="600" y="321" font-size="26" font-weight="400" fill="#0b1f4b">Both rows end with milk. The next token starts in the same column.</text>
+</svg>

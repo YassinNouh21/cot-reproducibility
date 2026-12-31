@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="236" viewBox="0 0 1200 236" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+  <title>How the standard prompt scores on the milk question</title>
+  <rect width="1200" height="236" fill="white"/>
+  <rect x="16" y="35" width="136" height="136" rx="14" fill="#e8ecf6" stroke="none" stroke-width="3"/>
+  <text x="84.0" y="84" font-size="24" font-weight="700" fill="#0b1f4b">Question</text>
+  <text x="84.0" y="136" font-size="24" font-weight="400" fill="#0b1f4b">Milk</text>
+  <path d="M157 103 h28 m-10 -10 l10 10 -10 10" fill="none" stroke="#0b1f4b" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="192" y="35" width="138" height="136" rx="14" fill="#e8ecf6" stroke="none" stroke-width="3"/>
+  <text x="261.0" y="84" font-size="24" font-weight="700" fill="#0b1f4b">Prompt</text>
+  <text x="261.0" y="136" font-size="24" font-weight="400" fill="#0b1f4b">Standard</text>
+  <path d="M335 103 h28 m-10 -10 l10 10 -10 10" fill="none" stroke="#0b1f4b" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="370" y="35" width="117" height="136" rx="14" fill="#0b1f4b" stroke="none" stroke-width="3"/>
+  <text x="428.5" y="84" font-size="24" font-weight="700" fill="white">Model</text>
+  <text x="428.5" y="136" font-size="24" font-weight="400" fill="white">Qwen</text>
+  <path d="M492 103 h28 m-10 -10 l10 10 -10 10" fill="none" stroke="#0b1f4b" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="527" y="35" width="234" height="136" rx="14" fill="#e8ecf6" stroke="none" stroke-width="3"/>
+  <text x="644.0" y="84" font-size="24" font-weight="700" fill="#0b1f4b">Answer text</text>
+  <text x="644.0" y="136" font-size="24" font-weight="400" fill="#0b1f4b">The answer is 24.</text>
+  <path d="M766 103 h28 m-10 -10 l10 10 -10 10" fill="none" stroke="#0b1f4b" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="801" y="35" width="129" height="136" rx="14" fill="#e8ecf6" stroke="none" stroke-width="3"/>
+  <text x="865.5" y="84" font-size="24" font-weight="700" fill="#0b1f4b">Number</text>
+  <text x="865.5" y="136" font-size="24" font-weight="400" fill="#0b1f4b">24</text>
+  <path d="M935 103 h28 m-10 -10 l10 10 -10 10" fill="none" stroke="#0b1f4b" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="970" y="35" width="214" height="136" rx="14" fill="#0b1f4b" stroke="none" stroke-width="3"/>
+  <text x="1077.0" y="84" font-size="24" font-weight="700" fill="white">Right or wrong</text>
+  <text x="1077.0" y="136" font-size="24" font-weight="400" fill="white">Wrong</text>
+  <text x="600" y="214" font-size="25" font-weight="400" fill="#0b1f4b">Compare the number in the answer with the gold answer of 48.</text>
+</svg>
